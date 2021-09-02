@@ -7,11 +7,21 @@
   <parent>
     <groupId>org.openhab.addons.bundles</groupId>
     <artifactId>org.openhab.addons.reactor.bundles</artifactId>
-    <version>3.1.0-SNAPSHOT</version>
+    <version>3.2.0-SNAPSHOT</version>
   </parent>
 
   <artifactId>org.openhab.binding.radiothermostat</artifactId>
 
   <name>openHAB Add-ons :: Bundles :: RadioThermostat Binding</name>
+
+  <!-- below dependency is temporary and should be removed after 3.2. only put here to work with older verisons
+  -->
+  <dependencies>
+    <dependency>
+      <groupId>javax.measure</groupId>
+      <artifactId>unit-api</artifactId>
+      <version>1.0</version>
+    </dependency>
+  </dependencies>
 
 </project>
