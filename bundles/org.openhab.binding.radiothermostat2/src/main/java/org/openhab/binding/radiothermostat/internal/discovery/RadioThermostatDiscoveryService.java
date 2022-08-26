@@ -243,14 +243,18 @@ public class RadioThermostatDiscoveryService extends AbstractDiscoveryService {
             sysinfo = HttpUtil.executeUrl("GET", url, 5000);
         } catch (IOException e) {
             logger.debug("Cannot get system info from thermostat {}:", ip, e);
-            sysinfo = null;
+            sysinfo = ""; // generates compile error if set to null because parseString below requires nonnull. may want
+                          // to use nonnull annoatation
         }
 
-        content = new JsonParser().parse(sysinfo).getAsJsonObject();
+        // content = new JsonParser().parse(sysinfo).getAsJsonObject(); // old format deprecated
+        content = JsonParser.parseString(sysinfo).getAsJsonObject();
         uuid = content.get("uuid").getAsString();
 
         try {
-            content = new JsonParser().parse(HttpUtil.executeUrl("GET", url + "name", 5000)).getAsJsonObject();
+            // content = new JsonParser().parse(HttpUtil.executeUrl("GET", url + "name", 5000)).getAsJsonObject();
+            content = JsonParser.parseString(HttpUtil.executeUrl("GET", url + "name", 5000)).getAsJsonObject();
+
         } catch (IOException e) {
             logger.debug("Cannot get name from thermostat {}:", ip, e);
             sysinfo = null;
