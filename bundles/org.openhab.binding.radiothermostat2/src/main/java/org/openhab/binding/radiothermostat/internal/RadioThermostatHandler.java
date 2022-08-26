@@ -77,8 +77,8 @@ public class RadioThermostatHandler extends BaseThingHandler {
     private @Nullable RadioThermostatTstat tstat = new RadioThermostatTstat();
     private @Nullable RadioThermostatTstatDatalog datalog = new RadioThermostatTstatDatalog();
 
-    private static final int TIMEOUT_SECONDS = 3;
-    private static final int RETRY_ATTEMPTS = 4;
+    private static final int TIMEOUT_SECONDS = 6;
+    private static final int RETRY_ATTEMPTS = 8;
 
     private static final int UPDATE_AFTER_INIT_SECONDS = 20;
     private static final int INITIAL_UPDATE_DELAY = 30;
@@ -218,7 +218,7 @@ public class RadioThermostatHandler extends BaseThingHandler {
                     return;
                 } else {
                     // String content = response.getContentAsString();
-                    JsonObject jsonObject = new JsonParser().parse(response.getContentAsString()).getAsJsonObject();
+                    JsonObject jsonObject = JsonParser.parseString(response.getContentAsString()).getAsJsonObject();
                     logger.trace("sendRequest: response {}", jsonObject);
                     return;
                 }
@@ -271,17 +271,17 @@ public class RadioThermostatHandler extends BaseThingHandler {
         try {
             Map<String, String> properties = editProperties();
             String name, fw, api, model, uuid;
-            JsonObject content;
-            content = new JsonParser().parse(getData("/sys/name")).getAsJsonObject();
+            JsonObject content = JsonParser.parseString(getData("/sys/name")).getAsJsonObject();
+
             name = content.get("name").getAsString();
             logger.debug("My name {}", name);
 
-            content = new JsonParser().parse(getData("/sys")).getAsJsonObject();
+            content = JsonParser.parseString(getData("/sys")).getAsJsonObject();
             fw = content.get("fw_version").getAsString();
             api = content.get("api_version").getAsString();
             uuid = content.get("uuid").getAsString();
 
-            content = new JsonParser().parse(getData("/tstat/model")).getAsJsonObject();
+            content = JsonParser.parseString(getData("/tstat/model")).getAsJsonObject();
             model = content.get("model").getAsString();
 
             properties.put(PROPERTY_NAME, name);
