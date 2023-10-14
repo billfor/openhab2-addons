@@ -48,10 +48,10 @@ public class RadioThermostatHandlerFactory extends BaseThingHandlerFactory {
     protected @Nullable ThingHandler createHandler(Thing thing) {
         ThingTypeUID thingTypeUID = thing.getThingTypeUID();
 
-        if (THING_TYPE_RADIOTHERMOSTAT.equals(thingTypeUID)) {
+        // if (THING_TYPE_RADIOTHERMOSTAT.equals(thingTypeUID)) {
+        if (thingTypeUID.equals(THING_TYPE_RADIOTHERMOSTAT)) {
             return new RadioThermostatHandler(thing);
         }
-
         return null;
     }
 }
