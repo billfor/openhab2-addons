@@ -1,5 +1,5 @@
-/**
- * Copyright (c) 2010-2020 Contributors to the openHAB project
+/*
+ * Copyright (c) 2010-2025 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -188,7 +188,7 @@ public class RadioThermostatHandler extends BaseThingHandler {
         String requestString;
         String json;
 
-        if (jsonElement == "reboot") {
+        if ("reboot".equals(jsonElement)) {
             requestString = baseURL + "/sys/command";
         } else {
             requestString = baseURL + "/tstat";
@@ -197,7 +197,7 @@ public class RadioThermostatHandler extends BaseThingHandler {
         if (value == -1) {
             json = jsonElement;
         } else {
-            if (jsonElement == "reboot") {
+            if ("reboot".equals(jsonElement)) {
                 json = "{\"command\":\"reboot\"}";
             } else {
                 json = "{\"" + jsonElement + "\":" + String.valueOf(value) + "}";
