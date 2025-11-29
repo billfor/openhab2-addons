@@ -393,7 +393,7 @@ public class RadioThermostatHandler extends BaseThingHandler {
              */
             goOnline();
         } catch (RadioThermostatCommunicationException | JsonSyntaxException e) {
-            logger.info("Unable to fetch data from {}", e, baseURL);
+            logger.info("Unable to fetch data from {}", baseURL);
             goOffline(ThingStatusDetail.COMMUNICATION_ERROR, e.getMessage());
         }
     }
